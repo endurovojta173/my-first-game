@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/experience_gem.gd" id="1_gem"]
+[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/xp_gem.png" id="2_texture"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_gem"]
+radius = 8.0
+
+[node name="ExperienceGem" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_gem")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+modulate = Color(0.35, 1, 0.55, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gem")

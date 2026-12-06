@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/projectile.gd" id="1_projectile"]
+[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/projectile_dagger.png" id="2_texture"]
 [sub_resource type="CircleShape2D" id="CircleShape2D_projectile"]
 radius = 4.0
 
@@ -9,9 +10,8 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_projectile")
 
-[node name="Visual" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
-color = Color(1, 0.85, 0.2, 1)
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_projectile")

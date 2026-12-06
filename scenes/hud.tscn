@@ -1,0 +1,400 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/player.png" id="2_player_icon"]
+[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/ui_health_potion.png" id="3_hp_icon"]
+[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/xp_gem.png" id="4_xp_icon"]
+[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/ui_dagger.png" id="5_dagger_icon"]
+[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/ui_axe.png" id="6_axe_icon"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.09, 0.07, 0.12, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.68, 0.49, 0.29, 1)
+
+[sub_resource type="StyleBoxFlat" id="HpFill"]
+bg_color = Color(0.85, 0.25, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="XpFill"]
+bg_color = Color(0.25, 0.85, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.19, 0.14, 0.2, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.78, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.3, 0.21, 0.22, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.65, 0.3, 1)
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="Interface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="HpBar" type="ProgressBar" parent="Interface"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 50.0
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+theme_override_styles/background = SubResource("PanelStyle")
+theme_override_styles/fill = SubResource("HpFill")
+
+[node name="HpIcon" type="TextureRect" parent="Interface"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 54.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("3_hp_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HpLabel" type="Label" parent="Interface"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 20.0
+offset_right = 410.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "HP  100 / 100"
+vertical_alignment = 1
+
+[node name="XpBar" type="ProgressBar" parent="Interface"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 58.0
+offset_right = 420.0
+offset_bottom = 86.0
+mouse_filter = 2
+max_value = 5.0
+show_percentage = false
+theme_override_styles/background = SubResource("PanelStyle")
+theme_override_styles/fill = SubResource("XpFill")
+
+[node name="XpIcon" type="TextureRect" parent="Interface"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 58.0
+offset_right = 54.0
+offset_bottom = 86.0
+modulate = Color(0.35, 1, 0.55, 1)
+mouse_filter = 2
+texture = ExtResource("4_xp_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="XpLabel" type="Label" parent="Interface"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 59.0
+offset_right = 410.0
+offset_bottom = 85.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.93, 1, 0.96, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "XP  0 / 5"
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Interface"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 18.0
+offset_right = 570.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "ÚROVEŇ 1"
+
+
+[node name="TimePanel" type="PanelContainer" parent="Interface"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.0
+offset_top = 12.0
+offset_right = 85.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="TimeLabel" type="Label" parent="Interface/TimePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradePanel" type="PanelContainer" parent="Interface"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -175.0
+offset_right = 460.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Cards" type="VBoxContainer" parent="Interface/UpgradePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Interface/UpgradePanel/Cards"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "NOVÁ ÚROVEŇ – VYBER UPGRADE"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="Interface/UpgradePanel/Cards"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Card1" type="Button" parent="Interface/UpgradePanel/Cards/CardsRow"]
+custom_minimum_size = Vector2(270, 260)
+layout_mode = 2
+theme_override_styles/normal = SubResource("PanelStyle")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/focus = SubResource("ButtonHover")
+
+[node name="CardLayout" type="VBoxContainer" parent="Interface/UpgradePanel/Cards/CardsRow/Card1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card1/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "RYCHLOST"
+horizontal_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Interface/UpgradePanel/Cards/CardsRow/Card1/CardLayout"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_player_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card1/CardLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "Pohyb hráče bude o 20 % rychlejší."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card1/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "VYBRAT"
+horizontal_alignment = 1
+
+[node name="Card2" type="Button" parent="Interface/UpgradePanel/Cards/CardsRow"]
+custom_minimum_size = Vector2(270, 260)
+layout_mode = 2
+theme_override_styles/normal = SubResource("PanelStyle")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/focus = SubResource("ButtonHover")
+
+[node name="CardLayout" type="VBoxContainer" parent="Interface/UpgradePanel/Cards/CardsRow/Card2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card2/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "KADENCE"
+horizontal_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Interface/UpgradePanel/Cards/CardsRow/Card2/CardLayout"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_dagger_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card2/CardLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "Zbraň bude střílet o 20 % častěji."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card2/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "VYBRAT"
+horizontal_alignment = 1
+
+[node name="Card3" type="Button" parent="Interface/UpgradePanel/Cards/CardsRow"]
+custom_minimum_size = Vector2(270, 260)
+layout_mode = 2
+theme_override_styles/normal = SubResource("PanelStyle")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/focus = SubResource("ButtonHover")
+
+[node name="CardLayout" type="VBoxContainer" parent="Interface/UpgradePanel/Cards/CardsRow/Card3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card3/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "DAMAGE"
+horizontal_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Interface/UpgradePanel/Cards/CardsRow/Card3/CardLayout"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_axe_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card3/CardLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "Projektily budou mít o 1 více damage."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Interface/UpgradePanel/Cards/CardsRow/Card3/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "VYBRAT"
+horizontal_alignment = 1
+
+[node name="GameOverPanel" type="Control" parent="Interface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Interface/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.01, 0.03, 0.85)
+
+[node name="GameOverCard" type="PanelContainer" parent="Interface/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -145.0
+offset_right = 250.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Layout" type="VBoxContainer" parent="Interface/GameOverPanel/GameOverCard"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Interface/GameOverPanel/GameOverCard/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.4, 1)
+theme_override_font_sizes/font_size = 42
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="Interface/GameOverPanel/GameOverCard/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Hráč ztratil všechny životy."
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Interface/GameOverPanel/GameOverCard/Layout"]
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "HRÁT ZNOVU"
+theme_override_styles/normal = SubResource("PanelStyle")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/focus = SubResource("ButtonHover")
+
+[connection signal="pressed" from="Interface/GameOverPanel/GameOverCard/Layout/RestartButton" to="." method="_on_restart_button_pressed"]
